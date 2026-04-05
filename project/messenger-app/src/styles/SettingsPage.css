@@ -1,0 +1,94 @@
+.settings-page {
+  height: 100%;
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+  background: #131720;
+  color: white;
+  overflow-y: auto;
+}
+
+.settings-title {
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.settings-title img {
+  width: 28px;
+}
+
+.settings-card {
+  background: #1D232F;
+  border: 1px solid #333C4D;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.settings-section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  margin-top: 10px;
+}
+
+.settings-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.settings-profile-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.settings-label {
+  margin-top: 8px;
+  margin-bottom: 4px;
+  color: #9fb4d1;
+  font-size: 14px;
+}
+
+.settings-input {
+  width: 100%;
+  padding: 12px;
+  background: #0d1420;
+  border: 1px solid #1d2532;
+  border-radius: 6px;
+  color: #dce6f5;
+  font-size: 14px;
+  transition: 0.2s;
+  margin-bottom: 13px;
+}
+
+.settings-input:focus {
+  border-color: #4d8df5;
+}
+
+.settings-input::placeholder {
+  color: #4a5a72;
+}
+
+.settings-save-btn {
+  margin-top: 25px;
+  width: 200px;
+  padding: 12px;
+  background: #4d8df5;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.settings-save-btn:hover {
+  background: #3d79d9;
+}
