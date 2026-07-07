@@ -11,7 +11,6 @@ export default function Signup() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [codeSent, setCodeSent] = useState(false);
-  const [verificationCode, setVerificationCode] = useState("");
   const [inputCode, setInputCode] = useState("");
 
   const navigate = useNavigate();
@@ -49,7 +48,6 @@ export default function Signup() {
     }
 
     const code = generateCode();
-    setVerificationCode(code);
 
     localStorage.setItem(
       "tempUser",

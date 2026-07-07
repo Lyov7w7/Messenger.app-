@@ -1,5 +1,4 @@
 import { useParams, Link } from "react-router-dom";
-import { useState, useEffect } from "react";
 import { messages } from "../data/message";
 import "../styles/MessageView.css";
 import lockTop from "../assets/lockTop.svg";
@@ -7,18 +6,12 @@ import leftArrow from "../assets/leftArrow.svg";
 
 export default function MessageView() {
   const { id } = useParams();
-  const [msg, setMsg] = useState(null);
+  let msg = messages.find((m) => m.id === Number(id));
 
-  useEffect(() => {
-    let foundMessage = messages.find((m) => m.id === Number(id));
-
-    if (!foundMessage) {
-      const storedMessages = JSON.parse(localStorage.getItem("messages")) || [];
-      foundMessage = storedMessages.find((m) => m.id === Number(id));
-    }
-
-    setMsg(foundMessage);
-  }, [id]);
+  if (!msg) {
+    const storedMessages = JSON.parse(localStorage.getItem("messages")) || [];
+    msg = storedMessages.find((m) => m.id === Number(id));
+  }
 
   if (!msg) return <div>Message not found</div>;
 

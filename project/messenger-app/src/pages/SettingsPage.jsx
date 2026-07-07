@@ -1,25 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "../styles/SettingsPage.css";
 import settingsIcon from "../assets/settings2.svg";
 
 export default function SettingsPage() {
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
+  const [storedUser] = useState(
+    () => JSON.parse(localStorage.getItem("currentUser")) || null,
+  );
+  const [fullName, setFullName] = useState(() => storedUser?.fullName || "");
+  const [email, setEmail] = useState(() => storedUser?.username || "");
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-
-  const [storedUser, setStoredUser] = useState(null);
-
-  useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("currentUser"));
-    if (user) {
-      setStoredUser(user);
-      setFullName(user.fullName || "");
-      setEmail(user.username || "");
-    }
-  }, []);
 
   const handleSave = () => {
     if (!storedUser) return;

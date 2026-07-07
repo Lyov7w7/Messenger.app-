@@ -1,0 +1,5 @@
+node_modules/
+dist/
+backend/chat_store.json
+backend/__pycache__/
+.DS_Store

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/Messages.css";
 import envIcon from "../assets/Vector.svg";
@@ -11,14 +11,10 @@ export default function Messages() {
   const [activeTab, setActiveTab] = useState("inbox");
   const [page, setPage] = useState(1);
   const [showCompose, setShowCompose] = useState(false);
-  const [sentMessages, setSentMessages] = useState([]);
+  const [sentMessages, setSentMessages] = useState(
+    () => JSON.parse(localStorage.getItem("messages")) || [],
+  );
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const storedSentMessages =
-      JSON.parse(localStorage.getItem("messages")) || [];
-    setSentMessages(storedSentMessages);
-  }, []);
 
   const getTabMessages = () => {
     if (activeTab === "sent") {
@@ -30,10 +26,6 @@ export default function Messages() {
 
   const tabMessages = getTabMessages();
   const totalPages = Math.ceil(tabMessages.length / itemsPerPage);
-
-  useEffect(() => {
-    setPage(1);
-  }, [activeTab]);
 
   const startIndex = (page - 1) * itemsPerPage;
   const currentMessages = tabMessages.slice(
@@ -86,6 +78,7 @@ export default function Messages() {
                 return;
               }
               setActiveTab(tab);
+              setPage(1);
             }}
           >
             {tab.charAt(0).toUpperCase() + tab.slice(1)}
